@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Video Lock",
+  "name": "__MSG_extName__",
   "version": "0.1.0",
-  "description": "Lock fullscreen video controls on YouTube and Chzzk so they stay hidden.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "permissions": ["storage"],
   "action": {

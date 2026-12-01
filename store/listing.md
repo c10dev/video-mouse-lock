@@ -8,6 +8,8 @@ Video Lock
 
 ### 짧은 설명 (62자, 한도 132자)
 
+스토어는 짧은 설명을 `_locales/*/messages.json` 의 `extDescription` 에서 읽는다. 고칠 때는 거기서 고친다.
+
 YouTube와 치지직 전체화면에서 영상 컨트롤을 숨긴 채 고정합니다. 버튼 한 번이나 Alt+L 로 잠급니다.
 
 ### 자세한 설명
@@ -26,7 +28,7 @@ Video Lock은 전체화면 영상에서 상단 바, 하단 바, 그라데이션,
 - 전체화면을 나가면 잠금 해제 (기본 켜짐)
 - 잠금 중 영상 클릭 막기 (기본 꺼짐)
 
-개인정보: 사용자 데이터를 수집하지 않으며 기기 밖으로 아무것도 보내지 않습니다.
+개인정보: 사용자 데이터를 수집하지 않습니다. 확장 프로그램은 자체 네트워크 요청을 하지 않습니다. 설정 두 개는 chrome.storage.sync 에 저장하므로 Chrome 동기화가 켜져 있으면 Chrome 이 사용자의 Google 계정으로 동기화할 수 있습니다. 그 밖의 데이터는 기기 밖으로 나가지 않습니다.
 
 ### 카테고리 제안
 
@@ -43,7 +45,7 @@ Video Lock은 전체화면 영상에서 상단 바, 하단 바, 그라데이션,
 
 ### 데이터 사용 답변
 
-사용자 데이터를 수집하지 않으며, 기기 밖으로 아무것도 보내지 않는다.
+사용자 데이터를 수집하지 않는다. 이 확장 프로그램은 자체 네트워크 요청을 하지 않는다. 설정 두 개는 `chrome.storage.sync` 에 저장하므로 Chrome 동기화가 켜져 있으면 Chrome 이 사용자의 Google 계정으로 동기화할 수 있다. 그 밖의 데이터는 기기 밖으로 나가지 않는다.
 
 ### 스크린샷
 
@@ -59,6 +61,8 @@ Video Lock은 전체화면 영상에서 상단 바, 하단 바, 그라데이션,
 Video Lock
 
 ### Short description (105 characters, limit 132)
+
+The store reads the short description from `_locales/*/messages.json` (`extDescription`), so edit it there.
 
 Keep video player controls hidden in fullscreen on YouTube and Chzzk. One click or Alt+L locks them away.
 
@@ -78,7 +82,7 @@ Options (in the popup of the extension icon)
 - Unlock when leaving fullscreen (on by default)
 - Block video clicks while locked (off by default)
 
-Privacy: the extension collects no user data and sends nothing off the device.
+Privacy: the extension collects no user data. It makes no network requests of its own. The two settings are stored with `chrome.storage.sync`, so Chrome may sync them to your Google account when Chrome sync is on. No other data leaves the device.
 
 ### Category suggestion
 
@@ -95,7 +99,7 @@ Hide and keep hidden the player controls in fullscreen on the supported video si
 
 ### Data usage answer
 
-The extension collects no user data. It sends nothing off the device.
+The extension collects no user data. It makes no network requests of its own. The two settings are stored with `chrome.storage.sync`, so Chrome may sync them to your Google account when Chrome sync is on. No other data leaves the device.
 
 ### Screenshots
 

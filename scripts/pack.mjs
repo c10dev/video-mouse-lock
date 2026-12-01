@@ -7,10 +7,14 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
 
+// Skip hidden files and editor leftovers.
+const skip = (name) => name.startsWith('.') || name.endsWith('~') || name.endsWith('.swp');
+
 // Collect files below dir, as forward-slash paths relative to root.
 function walk(dir) {
   const out = [];
   for (const name of readdirSync(join(root, dir)).sort()) {
+    if (skip(name)) continue;
     const rel = `${dir}/${name}`;
     if (statSync(join(root, rel)).isDirectory()) out.push(...walk(rel));
     else out.push(rel);
@@ -23,7 +27,8 @@ const files = [
   'LICENSE',
   ...walk('src'),
   ...walk('popup'),
-  ...readdirSync(join(root, 'icons')).filter((n) => n.endsWith('.png')).sort().map((n) => `icons/${n}`),
+  ...walk('_locales'),
+  ...readdirSync(join(root, 'icons')).filter((n) => n.endsWith('.png') && !skip(n)).sort().map((n) => `icons/${n}`),
 ];
 
 const now = new Date();
@@ -56,7 +61,7 @@ for (const rel of files) {
 
   const ch = Buffer.alloc(46);
   ch.writeUInt32LE(0x02014b50, 0);
-  ch.writeUInt16LE(3, 4); // made by Unix
+  ch.writeUInt16LE(0x0314, 4); // made by Unix (3), spec 2.0 (20)
   ch.writeUInt16LE(20, 6); // version needed
   ch.writeUInt16LE(0x0800, 8);
   ch.writeUInt16LE(8, 10);
