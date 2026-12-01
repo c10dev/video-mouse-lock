@@ -1,4 +1,4 @@
-// chrome.storage.sync wrapper.
+// chrome.storage.local wrapper. Settings stay on this device.
 (function () {
   const VL = (globalThis.VideoLock = globalThis.VideoLock || {});
   const defaults = () => Object.assign({}, VL.DEFAULT_SETTINGS);
@@ -7,7 +7,7 @@
     get() {
       return new Promise((resolve) => {
         try {
-          chrome.storage.sync.get(defaults(), (items) => {
+          chrome.storage.local.get(defaults(), (items) => {
             resolve(Object.assign(defaults(), items || {}));
           });
         } catch (err) {
@@ -18,7 +18,7 @@
     set(partial) {
       return new Promise((resolve) => {
         try {
-          chrome.storage.sync.set(partial, () => resolve());
+          chrome.storage.local.set(partial, () => resolve());
         } catch (err) {
           resolve();
         }
@@ -27,7 +27,7 @@
     onChange(cb) {
       try {
         chrome.storage.onChanged.addListener((changes, area) => {
-          if (area !== 'sync') return;
+          if (area !== 'local') return;
           VL.settings.get().then(cb);
         });
       } catch (err) {

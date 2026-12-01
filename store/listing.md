@@ -28,7 +28,7 @@ Video Lock은 전체화면 영상에서 상단 바, 하단 바, 그라데이션,
 - 전체화면을 나가면 잠금 해제 (기본 켜짐)
 - 잠금 중 영상 클릭 막기 (기본 꺼짐)
 
-개인정보: 사용자 데이터를 수집하지 않습니다. 확장 프로그램은 자체 네트워크 요청을 하지 않습니다. 설정 두 개는 chrome.storage.sync 에 저장하므로 Chrome 동기화가 켜져 있으면 Chrome 이 사용자의 Google 계정으로 동기화할 수 있습니다. 그 밖의 데이터는 기기 밖으로 나가지 않습니다.
+개인정보: 사용자 데이터를 수집하지 않습니다. 확장 프로그램은 네트워크 요청을 하지 않습니다. 설정 두 개는 이 기기에만 저장하며, 어떤 데이터도 기기 밖으로 나가지 않습니다.
 
 ### 카테고리 제안
 
@@ -45,7 +45,7 @@ Video Lock은 전체화면 영상에서 상단 바, 하단 바, 그라데이션,
 
 ### 데이터 사용 답변
 
-사용자 데이터를 수집하지 않는다. 이 확장 프로그램은 자체 네트워크 요청을 하지 않는다. 설정 두 개는 `chrome.storage.sync` 에 저장하므로 Chrome 동기화가 켜져 있으면 Chrome 이 사용자의 Google 계정으로 동기화할 수 있다. 그 밖의 데이터는 기기 밖으로 나가지 않는다.
+사용자 데이터를 수집하지 않는다. 이 확장 프로그램은 네트워크 요청을 하지 않는다. 설정 두 개는 `chrome.storage.local` 에 이 기기에만 저장한다. 어떤 데이터도 기기 밖으로 나가지 않는다.
 
 ### 스크린샷
 
@@ -82,7 +82,7 @@ Options (in the popup of the extension icon)
 - Unlock when leaving fullscreen (on by default)
 - Block video clicks while locked (off by default)
 
-Privacy: the extension collects no user data. It makes no network requests of its own. The two settings are stored with `chrome.storage.sync`, so Chrome may sync them to your Google account when Chrome sync is on. No other data leaves the device.
+Privacy: the extension collects no user data. It makes no network requests. The two settings are stored with `chrome.storage.local` on this device only. No data leaves the device.
 
 ### Category suggestion
 
@@ -99,7 +99,7 @@ Hide and keep hidden the player controls in fullscreen on the supported video si
 
 ### Data usage answer
 
-The extension collects no user data. It makes no network requests of its own. The two settings are stored with `chrome.storage.sync`, so Chrome may sync them to your Google account when Chrome sync is on. No other data leaves the device.
+The extension collects no user data. It makes no network requests. The two settings are stored with `chrome.storage.local` on this device only. No data leaves the device.
 
 ### Screenshots
 
