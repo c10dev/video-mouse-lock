@@ -39,9 +39,21 @@
     }
     setLocked(false);
 
+    // Track pointer hover so the caller can keep the button visible.
+    let hovered = false;
+    host.addEventListener('pointerenter', () => {
+      hovered = true;
+    });
+    host.addEventListener('pointerleave', () => {
+      hovered = false;
+    });
+
     return {
       host,
       setLocked,
+      isHovered() {
+        return hovered;
+      },
       show(opacity) {
         host.style.opacity = String(opacity);
         host.style.pointerEvents = 'auto';

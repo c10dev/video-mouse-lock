@@ -70,6 +70,32 @@ try {
     await page.mouse.move(size.width / 2, size.height / 2);
     check(site.id, 'mouse centre: opacity still 0', (await opacities(page, adapter)).every((o) => o === '0'));
 
+    // Keep the mouse moving: the button must still hide on time.
+    for (let i = 0; i < 25; i++) {
+      await page.mouse.move(size.width / 2 + (i % 5) * 4, size.height / 2 + (i % 3) * 4);
+      await page.waitForTimeout(100);
+    }
+    check(site.id, 'moving mouse: host opacity 0', (await page.evaluate(() => document.getElementById('video-lock-host').style.opacity)) === '0');
+
+    if (site.id === 'chzzk') {
+      const cursor = await page.evaluate(() => getComputedStyle(document.querySelector('.pzp-ad-click-through-button')).cursor);
+      check(site.id, 'locked: ad button cursor visible', cursor !== 'none');
+      const rootCursor = await page.evaluate((sel) => getComputedStyle(document.querySelector(sel)).cursor, adapter.rootSelector);
+      check(site.id, 'locked: root cursor visible', rootCursor !== 'none');
+    }
+
+    // Rest the pointer on the button: it must stay visible and clickable.
+    const box = await page.locator('#video-lock-host button').boundingBox();
+    await page.mouse.move(size.width - 20, 20);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 });
+    await page.waitForTimeout(2500);
+    const hostState = await page.evaluate(() => {
+      const h = document.getElementById('video-lock-host');
+      return { opacity: h.style.opacity, pe: h.style.pointerEvents };
+    });
+    check(site.id, 'hover: host opacity not 0', hostState.opacity !== '0');
+    check(site.id, 'hover: pointer-events auto', hostState.pe === 'auto');
+
     await page.mouse.move(size.width - 20, 20);
     await page.locator('#video-lock-host button').click();
     check(site.id, 'button click: data-vlock removed', (await rootHas()) === null);

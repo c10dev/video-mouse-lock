@@ -4,7 +4,7 @@
 .pzp{position:relative;width:100%;height:100%}
 .pzp>div{position:absolute;left:0;right:0;height:40px;background:#444}
 .player_header{top:0}.pzp-pc__bottom,.pzp-pc__bottom-shadow{bottom:0}
-.pzp-pc__seeking-preview{top:100px}.pzp-ad-click-through-button{top:200px}
+.pzp-pc__seeking-preview{top:100px}.pzp-ad-click-through-button{position:absolute;left:100px;top:200px;width:120px;height:40px}
 video{width:100%;height:100%}</style></head>
 <body>
 <button id="fs" onclick="document.getElementById('live_player_layout').requestFullscreen()">fs</button>
@@ -15,7 +15,7 @@ video{width:100%;height:100%}</style></head>
     <div class="pzp-pc__bottom-shadow"></div>
     <div class="pzp-pc__bottom"></div>
     <div class="pzp-pc__seeking-preview"></div>
-    <div class="pzp-ad-click-through-button"></div>
+    <button class="pzp-ad-click-through-button">ad</button>
   </div>
 </div>
 </body></html>

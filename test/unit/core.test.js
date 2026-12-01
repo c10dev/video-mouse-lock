@@ -14,11 +14,24 @@ test('buildHideCss covers every selector without display:none', () => {
   for (const a of core.ADAPTERS) {
     const css = core.buildHideCss(a);
     for (const s of a.hideSelectors) {
-      assert.ok(css.includes(`[data-vlock="on"] ${s}{opacity:0!important;pointer-events:none!important;transition:none!important}`));
+      assert.ok(css.includes(`[data-vlock="on"] ${s},[data-vlock="on"] ${s} *{opacity:0!important;pointer-events:none!important;transition:none!important}`));
     }
-    assert.ok(css.includes('[data-vlock="on"],[data-vlock="on"] *{cursor:none!important}'));
     assert.ok(!css.includes('display:none'));
+    assert.ok(!css.includes('cursor'));
   }
+});
+
+test('isExemptTarget matches through closest()', () => {
+  const chzzk = core.findAdapter('chzzk.naver.com');
+  let seen = null;
+  const hit = { closest: (sel) => { seen = sel; return {}; } };
+  const miss = { closest: () => null };
+  assert.strictEqual(core.isExemptTarget(hit, chzzk), true);
+  assert.strictEqual(seen, chzzk.exemptSelectors.join(','));
+  assert.strictEqual(core.isExemptTarget(miss, chzzk), false);
+  assert.strictEqual(core.isExemptTarget({}, chzzk), false);
+  assert.strictEqual(core.isExemptTarget(null, chzzk), false);
+  assert.strictEqual(core.isExemptTarget(hit, { exemptSelectors: [] }), false);
 });
 
 test('hide lists exclude ad UI', () => {
