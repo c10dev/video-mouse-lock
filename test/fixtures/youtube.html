@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>youtube fixture</title>
+<style>body{margin:0;background:#222}#fsroot{width:800px;height:450px;background:#000}
+.html5-video-player{position:relative;width:100%;height:100%}
+.html5-video-player>div{position:absolute;left:0;right:0;height:40px;background:#444}
+.ytp-chrome-top,.ytp-gradient-top{top:0}.ytp-chrome-bottom,.ytp-gradient-bottom{bottom:0}
+.ytp-fullscreen-grid{top:100px}.ytp-caption-window-container{top:200px}
+video{width:100%;height:100%}</style></head>
+<body>
+<button id="fs" onclick="document.getElementById('fsroot').requestFullscreen()">fs</button>
+<div id="fsroot">
+  <div class="html5-video-player" id="movie_player">
+    <video></video>
+    <div class="ytp-gradient-top"></div>
+    <div class="ytp-chrome-top"></div>
+    <div class="ytp-gradient-bottom"></div>
+    <div class="ytp-chrome-bottom"></div>
+    <div class="ytp-fullscreen-grid"></div>
+    <div class="ytp-overlays-container"></div>
+    <div class="ytp-caption-window-container"></div>
+  </div>
+</div>
+</body></html>

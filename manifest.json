@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Video Lock",
+  "version": "0.1.0",
+  "description": "Lock fullscreen video controls on YouTube and Chzzk so they stay hidden.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup/popup.html", "default_title": "Video Lock" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://chzzk.naver.com/*"],
+      "js": ["src/core.js", "src/settings.js", "src/lock-button.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
