@@ -6,7 +6,9 @@
   "type": "commonjs",
   "scripts": {
     "test": "node --test \"test/unit/*.test.js\"",
-    "test:e2e": "node test/e2e/run.mjs"
+    "test:e2e": "node test/e2e/run.mjs",
+    "icons": "node scripts/icons.mjs",
+    "pack": "node scripts/pack.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"
