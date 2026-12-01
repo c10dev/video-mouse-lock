@@ -15,6 +15,8 @@
   let root = null;
   // One timer per purpose.
   let hideTimer = null;
+  // Watches for the site rebuilding the player while fullscreen.
+  let observer = null;
 
   VL.settings.get().then((s) => {
     settings = s;
@@ -78,6 +80,8 @@
     if (root) delete root.dataset.vlock;
     if (button) button.destroy();
     button = null;
+    if (observer) observer.disconnect();
+    observer = null;
   }
 
   document.addEventListener('fullscreenchange', () => {
@@ -92,6 +96,11 @@
     if (button) button.destroy();
     button = VL.createLockButton({ onToggle: toggle });
     fsEl.appendChild(button.host);
+    if (observer) observer.disconnect();
+    observer = new MutationObserver(() => {
+      if (button && root && !root.isConnected) ensureRoot();
+    });
+    observer.observe(fsEl, { childList: true, subtree: true });
     button.setLocked(locked);
     applyLock();
     flash(0.9, 2500);

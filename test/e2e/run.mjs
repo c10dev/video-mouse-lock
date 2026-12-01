@@ -77,6 +77,17 @@ try {
     }
     check(site.id, 'moving mouse: host opacity 0', (await page.evaluate(() => document.getElementById('video-lock-host').style.opacity)) === '0');
 
+    // The site rebuilds the player root while locked: the lock must come back without input.
+    await page.evaluate((sel) => {
+      const old = document.querySelector(sel);
+      const copy = old.cloneNode(true);
+      delete copy.dataset.vlock;
+      old.replaceWith(copy);
+    }, adapter.rootSelector);
+    await page.waitForTimeout(200);
+    check(site.id, 'rebuilt root: data-vlock on', (await rootHas()) === 'on');
+    check(site.id, 'rebuilt root: opacity 0', (await opacities(page, adapter)).every((o) => o === '0'));
+
     if (site.id === 'chzzk') {
       const cursor = await page.evaluate(() => getComputedStyle(document.querySelector('.pzp-ad-click-through-button')).cursor);
       check(site.id, 'locked: ad button cursor visible', cursor !== 'none');
